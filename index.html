@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Colheita Conilon</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --g50:#EAF3DE;--g200:#97C459;--g600:#3B6D11;--g800:#27500A;
+  --a50:#FAEEDA;--a200:#EF9F27;--a600:#854F0B;--a800:#633806;
+  --r50:#FCEBEB;--r200:#F09595;--r600:#A32D2D;--r800:#791F1F;
+  --b50:#E6F1FB;--b200:#85B7EB;--b600:#185FA5;--b800:#0C447C;
+  --navy:#1F4E79;--purple:#4A235A;
+  --bg:#F4F3EF;--surface:#FFFFFF;--surface2:#F0EEE9;
+  --txt:#1A1A1A;--txt2:#5A5A5A;--txt3:#8A8A8A;
+  --border:#E0DDD5;
+  --radius:14px;--radius-sm:8px;
+  --font:'Georgia',serif;--mono:'Courier New',monospace;
+}
+html,body{height:100%;background:var(--bg);font-family:var(--font);color:var(--txt);overflow-x:hidden}
+body{display:flex;flex-direction:column;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:80px}
+
+/* header */
+.hdr{background:var(--purple);padding:18px 20px 14px;position:sticky;top:0;z-index:100}
+.hdr-title{font-size:17px;font-weight:normal;color:#fff;letter-spacing:0.3px}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,0.6);margin-top:2px;font-family:sans-serif}
+
+/* tab bar */
+.tabbar{display:flex;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:58px;z-index:99}
+.tabbar button{flex:1;padding:12px 6px 10px;border:none;background:none;font-family:var(--font);font-size:12px;color:var(--txt2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.tabbar button.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:bold}
+
+/* panels */
+.panel{display:none;padding:0 16px;animation:fadein .2s ease}
+.panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* section heading */
+.sec{font-size:11px;font-family:sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--txt3);margin:20px 0 10px;font-weight:600}
+
+/* sliders */
+.ctrl{background:var(--surface);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;border:1px solid var(--border)}
+.ctrl-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.ctrl-label{font-size:13px;color:var(--txt2);font-family:sans-serif}
+.ctrl-val{font-size:18px;color:var(--txt);font-weight:normal}
+.ctrl-unit{font-size:11px;color:var(--txt3);margin-left:2px;font-family:sans-serif}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--border);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--purple);cursor:pointer;box-shadow:0 2px 6px rgba(74,35,90,.35)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--purple);cursor:pointer;border:none}
+
+/* result cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.card{background:var(--surface);border-radius:var(--radius);padding:14px 16px;border:1px solid var(--border)}
+.card-lbl{font-size:10px;font-family:sans-serif;text-transform:uppercase;letter-spacing:0.8px;color:var(--txt3);margin-bottom:6px}
+.card-val{font-size:20px;color:var(--txt)}
+.card-unit{font-size:11px;color:var(--txt3);font-family:sans-serif}
+.card.full{grid-column:1/-1}
+.card.highlight{border-width:2px}
+.card.ideal{border-color:var(--g600);background:var(--g50)}
+.card.ideal .card-lbl{color:var(--g800)}
+.card.ideal .card-val{color:var(--g800)}
+.card.atencao{border-color:var(--a600);background:var(--a50)}
+.card.atencao .card-lbl{color:var(--a800)}
+.card.atencao .card-val{color:var(--a800)}
+.card.critico{border-color:var(--r600);background:var(--r50)}
+.card.critico .card-lbl{color:var(--r800)}
+.card.critico .card-val{color:var(--r800)}
+
+/* badge */
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-family:sans-serif;font-weight:600;margin-top:6px}
+.badge.ideal{background:var(--g200);color:var(--g800)}
+.badge.atencao{background:var(--a200);color:var(--a800)}
+.badge.critico{background:var(--r200);color:var(--r800)}
+
+/* gauge */
+.gauge-wrap{background:var(--surface);border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid var(--border)}
+.gauge-track{width:100%;height:14px;border-radius:7px;background:linear-gradient(to right,var(--g200) 0%,var(--g200) 47%,var(--a200) 47%,var(--a200) 73%,var(--r200) 73%,var(--r200) 100%);position:relative;margin:10px 0 6px}
+.gauge-needle{position:absolute;top:-5px;width:4px;height:24px;background:var(--txt);border-radius:2px;transform:translateX(-50%);transition:left .4s ease}
+.gauge-labels{display:flex;justify-content:space-between;font-size:10px;font-family:sans-serif;color:var(--txt3)}
+
+/* bars */
+
+
+
+/* delta cards */
+
+
+
+/* bottom nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:200;max-width:480px;margin:0 auto}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:4px 12px;border-radius:8px;transition:background .15s}
+.nav-btn.active .nav-icon{color:var(--purple)}
+.nav-btn.active .nav-lbl{color:var(--purple);font-weight:600}
+.nav-icon{font-size:20px;color:var(--txt3)}
+.nav-lbl{font-size:10px;font-family:sans-serif;color:var(--txt3);letter-spacing:0.3px}
+
+/* top spacer */
+.spacer{height:16px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">Simulador de Colheita</div>
+  <div class="hdr-sub">Labor Rural</div>
+</div>
+
+<div class="tabbar">
+  <button class="active" onclick="switchTab('manual',this)">Manual</button>
+  <button onclick="switchTab('mec',this)">Mecanizada</button>
+</div>
+
+<!-- ═══════════════ MANUAL ═══════════════ -->
+<div id="panel-manual" class="panel active">
+  <div class="spacer"></div>
+  <div class="sec">Parâmetros</div>
+
+  <div class="ctrl">
+    <div class="ctrl-header">
+      <span class="ctrl-label">Produtividade beneficiada</span>
+      <span><span class="ctrl-val" id="m-prod-v">60</span><span class="ctrl-unit"> sc/ha</span></span>
+    </div>
+    <input type="range" min="20" max="120" step="5" value="60" id="m-prod" oninput="calcManual()">
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-header">
+      <span class="ctrl-label">Preço de venda</span>
+      <span><span class="ctrl-val" id="m-pv-v">R$ 1.100</span></span>
+    </div>
+    <input type="range" min="600" max="1800" step="50" value="1100" id="m-pv" oninput="calcManual()">
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-header">
+      <span class="ctrl-label">Preço pago ao colhedor</span>
+      <span><span class="ctrl-val" id="m-pm-v">R$ 25</span><span class="ctrl-unit"> /sc madura</span></span>
+    </div>
+    <input type="range" min="10" max="60" step="1" value="25" id="m-pm" oninput="calcManual()">
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-header">
+      <span class="ctrl-label">Conversão madura → benef.</span>
+      <span><span class="ctrl-val" id="m-conv-v">4,0</span><span class="ctrl-unit"> sc mad./sc benef.</span></span>
+    </div>
+    <input type="range" min="3" max="6" step="0.5" value="4" id="m-conv" oninput="calcManual()">
+  </div>
+
+  <div class="sec">Resultado</div>
+
+  <div class="gauge-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;font-family:sans-serif;color:var(--txt2)">Custo colheita / receita bruta</span>
+      <span id="m-badge"></span>
+    </div>
+    <div class="gauge-track"><div class="gauge-needle" id="m-needle"></div></div>
+    <div class="gauge-labels"><span>0%</span><span>7%</span><span>15%</span><span>30%+</span></div>
+  </div>
+
+  <div class="cards" id="m-cards"></div>
+
+</div>
+
+<!-- ═══════════════ MECANIZADA ═══════════════ -->
+<div id="panel-mec" class="panel">
+  <div class="spacer"></div>
+  <div class="sec">Parâmetros</div>
+
+  <div class="ctrl">
+    <div class="ctrl-header">
+      <span class="ctrl-label">Produtividade beneficiada</span>
+      <span><span class="ctrl-val" id="e-prod-v">60</span><span class="ctrl-unit"> sc/ha</span></span>
+    </div>
+    <input type="range" min="20" max="120" step="5" value="60" id="e-prod" oninput="calcMec()">
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-header">
+      <span class="ctrl-label">Adensamento</span>
+      <span><span class="ctrl-val" id="e-pop-v">4.000</span><span class="ctrl-unit"> pl/ha</span></span>
+    </div>
+    <input type="range" min="2000" max="8000" step="500" value="4000" id="e-pop" oninput="calcMec()">
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-header">
+      <span class="ctrl-label">Preço de venda</span>
+      <span><span class="ctrl-val" id="e-pv-v">R$ 1.100</span></span>
+    </div>
+    <input type="range" min="600" max="1800" step="50" value="1100" id="e-pv" oninput="calcMec()">
+  </div>
+
+  <div class="ctrl">
+    <div class="ctrl-header">
+      <span class="ctrl-label">Preço por planta colhida</span>
+      <span><span class="ctrl-val" id="e-pp-v">R$ 2,00</span><span class="ctrl-unit"> /planta</span></span>
+    </div>
+    <input type="range" min="0.5" max="5" step="0.1" value="2" id="e-pp" oninput="calcMec()">
+  </div>
+
+  <div class="sec">Resultado</div>
+
+  <div class="gauge-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:12px;font-family:sans-serif;color:var(--txt2)">Custo colheita / receita bruta</span>
+      <span id="e-badge"></span>
+    </div>
+    <div class="gauge-track"><div class="gauge-needle" id="e-needle"></div></div>
+    <div class="gauge-labels"><span>0%</span><span>7%</span><span>15%</span><span>30%+</span></div>
+  </div>
+
+  <div class="cards" id="e-cards"></div>
+
+</div>
+
+
+
+<!-- bottom nav -->
+<div class="bottom-nav">
+  <button class="nav-btn active" id="nav-manual" onclick="switchNav('manual',this)">
+    <span class="nav-icon">✋</span>
+    <span class="nav-lbl">Manual</span>
+  </button>
+  <button class="nav-btn" id="nav-mec" onclick="switchNav('mec',this)">
+    <span class="nav-icon">🚜</span>
+    <span class="nav-lbl">Mecanizada</span>
+  </button>
+</div>
+
+<script>
+
+function fmt(n,d=0){return n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fmtR(n,d=2){return 'R$ '+fmt(n,d)}
+
+function classify(pct){
+  if(pct<=0.07) return {lbl:'IDEAL',cls:'ideal'}
+  if(pct<=0.15) return {lbl:'ATENÇÃO',cls:'atencao'}
+  return {lbl:'CRÍTICO',cls:'critico'}
+}
+function needlePos(pct){
+  const maxPct=0.30;
+  return Math.min(pct/maxPct*100,100).toFixed(1)+'%'
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'))
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.remove('active'))
+  document.getElementById('panel-'+id).classList.add('active')
+  btn.classList.add('active')
+}
+function switchNav(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'))
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'))
+  document.querySelectorAll('.tabbar button').forEach((b,i)=>{
+    b.classList.remove('active')
+    if(['manual','mec','delta'][i]===id) b.classList.add('active')
+  })
+  document.getElementById('panel-'+id).classList.add('active')
+  btn.classList.add('active')
+  window.scrollTo({top:0,behavior:'smooth'})
+}
+
+function setCards(id, items){
+  const el=document.getElementById(id); el.innerHTML=''
+  items.forEach(it=>{
+    const cls=it.cls?`card highlight ${it.cls}`:'card'
+    const badge=it.badge?`<div><span class="badge ${it.badge.cls}">${it.badge.lbl}</span></div>`:''
+    el.innerHTML+=`<div class="${cls}${it.full?' full':''}">
+      <div class="card-lbl">${it.lbl}</div>
+      <div class="card-val">${it.val}${it.unit?`<span class="card-unit"> ${it.unit}</span>`:''}</div>
+      ${badge}
+    </div>`
+  })
+}
+
+
+function calcManual(){
+  const prod=+document.getElementById('m-prod').value
+  const pv=+document.getElementById('m-pv').value
+  const pm=+document.getElementById('m-pm').value
+  const conv=+document.getElementById('m-conv').value
+
+  document.getElementById('m-prod-v').textContent=fmt(prod)
+  document.getElementById('m-pv-v').textContent='R$ '+fmt(pv)
+  document.getElementById('m-pm-v').textContent='R$ '+fmt(pm)
+  document.getElementById('m-conv-v').textContent=fmt(conv,1)
+
+  const scMad=prod*conv
+  const custoHa=scMad*pm
+  const receita=prod*pv
+  const pct=custoHa/receita
+  const cBenef=pm*conv
+  const cl=classify(pct)
+  const margem=receita-custoHa
+  const margemPct=(margem/receita*100)
+
+  document.getElementById('m-needle').style.left=needlePos(pct)
+  document.getElementById('m-badge').innerHTML=`<span class="badge ${cl.cls}">${cl.lbl} — ${(pct*100).toFixed(1)}%</span>`
+
+  const clMain=cl.cls
+  setCards('m-cards',[
+    {lbl:'Receita bruta / ha', val:fmtR(receita,0)},
+    {lbl:'Custo colheita / ha', val:fmtR(custoHa,0)},
+    {lbl:'% custo / receita', val:(pct*100).toFixed(1), unit:'%', cls:clMain, badge:cl, full:false},
+    {lbl:'Margem pós-colheita', val:fmtR(margem,0)},
+    {lbl:'Sc maduras / ha', val:fmt(scMad), unit:'sc mad.'},
+    {lbl:'Custo / sc benef.', val:fmtR(cBenef,2)},
+  ])
+
+
+}
+
+function calcMec(){
+  const prod=+document.getElementById('e-prod').value
+  const pop=+document.getElementById('e-pop').value
+  const pv=+document.getElementById('e-pv').value
+  const pp=+document.getElementById('e-pp').value
+
+  document.getElementById('e-prod-v').textContent=fmt(prod)
+  document.getElementById('e-pop-v').textContent=fmt(pop)
+  document.getElementById('e-pv-v').textContent='R$ '+fmt(pv)
+  document.getElementById('e-pp-v').textContent='R$ '+fmt(pp,2)
+
+  const custoHa=pop*pp
+  const receita=prod*pv
+  const pct=custoHa/receita
+  const cBenef=custoHa/prod
+  const cl=classify(pct)
+  const margem=receita-custoHa
+
+  document.getElementById('e-needle').style.left=needlePos(pct)
+  document.getElementById('e-badge').innerHTML=`<span class="badge ${cl.cls}">${cl.lbl} — ${(pct*100).toFixed(1)}%</span>`
+
+  setCards('e-cards',[
+    {lbl:'Receita bruta / ha', val:fmtR(receita,0)},
+    {lbl:'Custo colheita / ha', val:fmtR(custoHa,0)},
+    {lbl:'% custo / receita', val:(pct*100).toFixed(1), unit:'%', cls:cl.cls, badge:cl},
+    {lbl:'Margem pós-colheita', val:fmtR(margem,0)},
+    {lbl:'Custo / planta', val:fmtR(pp,2)},
+    {lbl:'Custo / sc benef.', val:fmtR(cBenef,2)},
+  ])
+
+
+}
+
+calcManual(); calcMec()
+</script>
+</body>
+</html>
