@@ -4,32 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Colheita Conilon</title>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --g50:#EAF3DE;--g200:#97C459;--g600:#3B6D11;--g800:#27500A;
-  --a50:#FAEEDA;--a200:#EF9F27;--a600:#854F0B;--a800:#633806;
-  --r50:#FCEBEB;--r200:#F09595;--r600:#A32D2D;--r800:#791F1F;
-  --b50:#E6F1FB;--b200:#85B7EB;--b600:#185FA5;--b800:#0C447C;
-  --navy:#1F4E79;--purple:#4A235A;
-  --bg:#F4F3EF;--surface:#FFFFFF;--surface2:#F0EEE9;
-  --txt:#1A1A1A;--txt2:#5A5A5A;--txt3:#8A8A8A;
-  --border:#E0DDD5;
+  /* Ideal — verde escuro */
+  --g50:#EBF5E1;--g200:#7DBF45;--g600:#3A6B10;--g800:#264A09;
+  /* Atenção — verde-amarelo (oliva) */
+  --a50:#F2F7E0;--a200:#A8C040;--a600:#6B7B1A;--a800:#4A5610;
+  /* Crítico — verde-musgo escuro */
+  --r50:#E4EDD8;--r200:#5E8C2A;--r600:#3A5C18;--r800:#243B0E;
+  /* Azul removido — usar verde-teal */
+  --b50:#E3F0E8;--b200:#5DA87A;--b600:#2E7050;--b800:#1A4A32;
+  --navy:#1F4A1A;--purple:#1D4A18;
+  --bg:#F2F6EE;--surface:#FFFFFF;--surface2:#ECF2E6;
+  --txt:#1A1A1A;--txt2:#4A5A42;--txt3:#7A8F72;
+  --border:#C8D9BE;
   --radius:14px;--radius-sm:8px;
-  --font:'Georgia',serif;--mono:'Courier New',monospace;
+  --font:'Red Hat Display',sans-serif;--mono:'Courier New',monospace;
 }
 html,body{height:100%;background:var(--bg);font-family:var(--font);color:var(--txt);overflow-x:hidden}
 body{display:flex;flex-direction:column;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:80px}
 
 /* header */
 .hdr{background:var(--purple);padding:18px 20px 14px;position:sticky;top:0;z-index:100}
-.hdr-title{font-size:17px;font-weight:normal;color:#fff;letter-spacing:0.3px}
-.hdr-sub{font-size:11px;color:rgba(255,255,255,0.6);margin-top:2px;font-family:sans-serif}
+.hdr-title{font-size:17px;font-weight:600;color:#fff;letter-spacing:0.3px}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,0.65);margin-top:2px}
 
 /* tab bar */
 .tabbar{display:flex;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:58px;z-index:99}
 .tabbar button{flex:1;padding:12px 6px 10px;border:none;background:none;font-family:var(--font);font-size:12px;color:var(--txt2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
-.tabbar button.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:bold}
+.tabbar button.active{color:var(--g600);border-bottom-color:var(--g600);font-weight:700}
 
 /* panels */
 .panel{display:none;padding:0 16px;animation:fadein .2s ease}
@@ -37,24 +42,24 @@ body{display:flex;flex-direction:column;max-width:480px;margin:0 auto;min-height
 @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 
 /* section heading */
-.sec{font-size:11px;font-family:sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--txt3);margin:20px 0 10px;font-weight:600}
+.sec{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--txt3);margin:20px 0 10px;font-weight:600}
 
 /* sliders */
 .ctrl{background:var(--surface);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;border:1px solid var(--border)}
 .ctrl-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.ctrl-label{font-size:13px;color:var(--txt2);font-family:sans-serif}
+.ctrl-label{font-size:13px;color:var(--txt2)}
 .ctrl-val{font-size:18px;color:var(--txt);font-weight:normal}
-.ctrl-unit{font-size:11px;color:var(--txt3);margin-left:2px;font-family:sans-serif}
+.ctrl-unit{font-size:11px;color:var(--txt3);margin-left:2px}
 input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--border);outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--purple);cursor:pointer;box-shadow:0 2px 6px rgba(74,35,90,.35)}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--purple);cursor:pointer;border:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--g600);cursor:pointer;box-shadow:0 2px 6px rgba(58,107,16,.35)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--g600);cursor:pointer;border:none}
 
 /* result cards */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .card{background:var(--surface);border-radius:var(--radius);padding:14px 16px;border:1px solid var(--border)}
-.card-lbl{font-size:10px;font-family:sans-serif;text-transform:uppercase;letter-spacing:0.8px;color:var(--txt3);margin-bottom:6px}
+.card-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--txt3);margin-bottom:6px}
 .card-val{font-size:20px;color:var(--txt)}
-.card-unit{font-size:11px;color:var(--txt3);font-family:sans-serif}
+.card-unit{font-size:11px;color:var(--txt3)}
 .card.full{grid-column:1/-1}
 .card.highlight{border-width:2px}
 .card.ideal{border-color:var(--g600);background:var(--g50)}
@@ -68,7 +73,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .card.critico .card-val{color:var(--r800)}
 
 /* badge */
-.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-family:sans-serif;font-weight:600;margin-top:6px}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-top:6px}
 .badge.ideal{background:var(--g200);color:var(--g800)}
 .badge.atencao{background:var(--a200);color:var(--a800)}
 .badge.critico{background:var(--r200);color:var(--r800)}
@@ -77,7 +82,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .gauge-wrap{background:var(--surface);border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid var(--border)}
 .gauge-track{width:100%;height:14px;border-radius:7px;background:linear-gradient(to right,var(--g200) 0%,var(--g200) 23.3%,var(--a200) 23.3%,var(--a200) 50%,var(--r200) 50%,var(--r200) 100%);position:relative;margin:10px 0 6px}
 .gauge-needle{position:absolute;top:-5px;width:4px;height:24px;background:var(--txt);border-radius:2px;transform:translateX(-50%);transition:left .4s ease}
-.gauge-labels{position:relative;height:14px;font-size:10px;font-family:sans-serif;color:var(--txt3)}
+.gauge-labels{position:relative;height:14px;font-size:10px;color:var(--txt3)}
 .gauge-labels span{position:absolute;transform:translateX(-50%)}
 .gauge-labels .lbl0{left:0%;transform:none}
 .gauge-labels .lbl7{left:23.3%}
@@ -95,10 +100,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 /* bottom nav */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:200;max-width:480px;margin:0 auto}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:4px 12px;border-radius:8px;transition:background .15s}
-.nav-btn.active .nav-icon{color:var(--purple)}
-.nav-btn.active .nav-lbl{color:var(--purple);font-weight:600}
+.nav-btn.active .nav-icon{color:var(--g600)}
+.nav-btn.active .nav-lbl{color:var(--g600);font-weight:600}
 .nav-icon{font-size:20px;color:var(--txt3)}
-.nav-lbl{font-size:10px;font-family:sans-serif;color:var(--txt3);letter-spacing:0.3px}
+.nav-lbl{font-size:10px;color:var(--txt3);letter-spacing:0.3px}
 
 /* top spacer */
 .spacer{height:16px}
@@ -157,7 +162,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
   <div class="gauge-wrap">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <span style="font-size:12px;font-family:sans-serif;color:var(--txt2)">Custo colheita / receita bruta</span>
+      <span style="font-size:12px;color:var(--txt2)">Custo colheita / receita bruta</span>
       <span id="m-badge"></span>
     </div>
     <div class="gauge-track"><div class="gauge-needle" id="m-needle"></div></div>
@@ -209,7 +214,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
   <div class="gauge-wrap">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <span style="font-size:12px;font-family:sans-serif;color:var(--txt2)">Custo colheita / receita bruta</span>
+      <span style="font-size:12px;color:var(--txt2)">Custo colheita / receita bruta</span>
       <span id="e-badge"></span>
     </div>
     <div class="gauge-track"><div class="gauge-needle" id="e-needle"></div></div>
